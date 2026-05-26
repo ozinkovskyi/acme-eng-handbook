@@ -26,3 +26,7 @@ When someone has a focus-mode block on their calendar:
 - Don't ping them in Slack unless oncall-related
 - Don't add them to ad-hoc meetings
 - DMs are OK if truly async
+
+## Architecture review attendance
+
+We historically had architecture review at Tuesday 11:00 PT but moved to 10:00 PT in 2026-Q1 to better accommodate the EU team. The calendar page above reflects the current time.
