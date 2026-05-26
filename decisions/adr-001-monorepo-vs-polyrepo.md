@@ -37,3 +37,7 @@ We chose **polyrepo**: one repo per service. Each `acme-*` repo is independent. 
 - If we hire someone with monorepo experience who has the bandwidth to lead a migration
 
 As of 2026-05, none of these are true. Decision remains accepted.
+
+## ADR-004 (planned): single-CI vs per-repo CI
+
+After 30 repos, our per-repo CI is showing strain (cross-repo refactor PRs require manual orchestration). Tech leads to draft ADR-004 by end of 2026-Q2 evaluating a shared CI orchestrator vs status quo.
