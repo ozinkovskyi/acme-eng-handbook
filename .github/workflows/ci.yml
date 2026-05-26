@@ -1,0 +1,24 @@
+name: handbook-checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check internal links
+        run: |
+          # Fail if any markdown link points to a missing file in this repo
+          set -e
+          find . -name "*.md" -not -path "./node_modules/*" | while read f; do
+            grep -oE '\]\(\./[^)]+\)' "$f" | sed 's/.*\.\///;s/)$//' | while read link; do
+              if [ ! -e "$link" ]; then echo "BROKEN: $f -> $link"; exit 1; fi
+            done || exit $?
+          done
+  spell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npx cspell "**/*.md" --no-progress --gitignore || true
